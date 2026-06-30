@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Hyper Tech · Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/html/style.css" />
+</head>
+<script>
+(() => {
+    // Chặn chuột phải
+    document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+    });
+
+    // Chặn các phím tắt mở DevTools và xem mã nguồn
+    document.addEventListener("keydown", (e) => {
+        const key = e.key.toUpperCase();
+
+        if (
+            key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(key)) ||
+            (e.ctrlKey && key === "U")
+        ) {
+            e.preventDefault();
+            e.stopPropagation();
+            alert("Hành động này đã bị vô hiệu hóa!");
+            return false;
+        }
+    });
+
+    // Ngăn bôi đen văn bản (WebKit)
+    document.body.style.webkitUserSelect = "none";
+    document.body.style.userSelect = "none";
+})();
+</script>
+<body class="theme-blue">
+    <!-- ===== GLOW ORBS ===== -->
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="glow-orb orb3"></div>
+
+    <!-- ===== BACKGROUND ===== -->
+    <div class="bg-layer"></div>
+
+    <!-- ===== LOGIN OVERLAY ===== -->
+    <div id="loginOverlay">
+        <div class="login-card">
+            <img src="https://i.ibb.co/vxJd0jYF/452071-DE-8317-49-EA-AB98-616-A122-FEBF1.png" alt="Hyper Tech" class="app-icon" />
+            <h1>Hyper Tech</h1>
+            <p class="sub">Nhập key để kích hoạt</p>
+            <div class="input-group">
+                <input type="text" id="licenseKey" placeholder="XXX-XXXX-XXXX-XXXX" autocomplete="off" />
+                <button class="btn-activate" id="activateBtn">
+                    <i class="fas fa-rocket"></i> KÍCH HOẠT
+                </button>
+                <div class="login-error" id="loginError"></div>
+            </div>
+            <div class="footer-note">
+                <i class="fas fa-shield-alt"></i> Bảo mật HWID · Tự động đăng nhập
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="mainApp">
+
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="brand">
+                <img src="https://i.ibb.co/vxJd0jYF/452071-DE-8317-49-EA-AB98-616-A122-FEBF1.png" alt="Hyper Tech" />
+                <div class="brand-text">
+                    <span class="name">Hyper Tech</span>
+                    <span class="version">version VIP</span>
+                </div>
+            </div>
+            <div class="right-group">
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Đổi màu sắc">
+                    <i class="fas fa-palette"></i>
+                    <span>Theme</span>
+                </button>
+                <div class="user-badge" id="userBadge" onclick="logout()">
+                    <span class="status-dot vip" id="statusDot"></span>
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userStatus">VIP</span>
+                    <span style="font-size:8px;color:var(--text-muted);margin-left:2px;" id="loginStatusText">● Đã đăng nhập</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content-area" id="contentArea">
+
+            <!-- ===== HOME TAB ===== -->
+            <div class="tab-content active" id="tab-home">
+                <div class="home-header">
+                    <img src="https://i.ibb.co/vxJd0jYF/452071-DE-8317-49-EA-AB98-616-A122-FEBF1.png" alt="Hyper Tech" class="app-icon-large" />
+                    <h2>Hyper Tech</h2>
+                    <p class="tagline">App Tối Ưu Hỗ Trợ Tâm Súng Và Kéo Tâm Hàng Đầu</p>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://zalo.me/0337145332" target="_blank">
+                        <i class="fab fa-zalo"></i> Zalo
+                    </a>
+                    <a href="https://www.facebook.com/share/14gJ2xKXfmG/?mibextid=wwXIfr" target="_blank">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="https://www.tiktok.com/@nguyenthanh32.loveyou" target="_blank">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                </div>
+
+                <div class="buy-key-section">
+                    <div class="label"><i class="fas fa-key"></i> Mua key Hyper Tech ở đây</div>
+                    <div class="mini-links">
+                        <a href="https://zalo.me/0337145332" target="_blank">
+                            <i class="fab fa-zalo"></i> Zalo
+                        </a>
+                        <a href="https://www.facebook.com/share/14gJ2xKXfmG/?mibextid=wwXIfr" target="_blank">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="https://www.tiktok.com/@nguyenthanh32.loveyou" target="_blank">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-grid-home">
+                    <div class="info-item">
+                        <div class="label">Loại Key</div>
+                        <div class="value vip" id="keyTypeDisplay">VIP</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Hạn sử dụng</div>
+                        <div class="value" id="expiryDisplay">Vĩnh viễn</div>
+                    </div>
+                    <div class="info-item" style="grid-column: span 2;">
+                        <div class="label">HWID Máy</div>
+                        <div class="value hwid" id="hwidDisplay">---</div>
+                    </div>
+                </div>
+
+                <div class="login-status">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Đã đăng nhập vào <strong>Hyper Tech</strong></span>
+                </div>
+            </div>
+
+            <!-- ===== FUNCTION TAB ===== -->
+            <div class="tab-content" id="tab-function">
+                <div class="func-header">
+                    <h2><i class="fas fa-bolt"></i> Chức năng <span class="vip-badge">VIP</span></h2>
+                    <p>Một số chức năng chỉ dành cho VIP</p>
+                </div>
+                <div class="func-grid" id="funcGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- ===== GAME MODE TAB ===== -->
+            <div class="tab-content" id="tab-game">
+                <div class="game-mode-container">
+                    <div class="game-title">🎮 Game Mode</div>
+                    <div class="game-sub">Chọn phiên bản Free Fire để tối ưu và tự động mở game</div>
+                    <div class="game-btn-group">
+                        <button class="game-btn" onclick="launchGame('ff')">
+                            <i class="fas fa-fire"></i>
+                            Free Fire
+                            <span class="badge">Thường</span>
+                        </button>
+                        <button class="game-btn" onclick="launchGame('ffmax')">
+                            <i class="fas fa-fire-flame-curved"></i>
+                            Free Fire Max
+                            <span class="badge">HD</span>
+                        </button>
+                    </div>
+                    <div style="margin-top:18px;font-size:10px;color:var(--text-muted);text-align:center;">
+                        <i class="fas fa-sync-alt fa-spin"></i> Tối ưu tự động · Mở game ngay sau khi hoàn tất (Nếu lỗi hãy vào game như thường nhé ae)
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== AI SENSITIVITY TAB ===== -->
+            <div class="tab-content" id="tab-ai">
+                <div class="ai-sens-container">
+                    <div class="title"><i class="fas fa-robot"></i> AI Độ Nhạy Free Fire</div>
+                    <p class="sub">Nhập tên máy bất kỳ để AI phân tích và đưa ra độ nhạy phù hợp</p>
+
+                    <div class="device-selector">
+                        <button class="active-device" data-device="ios" onclick="selectAIDevice('ios')">
+                            <i class="fab fa-apple"></i> iOS
+                        </button>
+                        <button data-device="android" onclick="selectAIDevice('android')">
+                            <i class="fab fa-android"></i> Android
+                        </button>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="aiSearchInput" placeholder="Nhập tên máy bất kỳ (VD: iPhone 14, Samsung S23...)" />
+                        <button onclick="analyzeDevice()"><i class="fas fa-brain"></i> AI Phân tích</button>
+                    </div>
+
+                    <div class="sens-result" id="sensResult">
+                        <div class="device-name" id="sensDeviceName"><i class="fas fa-mobile-alt"></i> AI Analyzed</div>
+                        <div class="device-spec" id="sensDeviceSpec">🔹 Đã phân tích thông số máy</div>
+                        <div class="sens-grid">
+                            <div class="sens-item">
+                                <div class="label">🎯 Nhìn xung quanh</div>
+                                <div class="value gold" id="sensGeneral">--</div>
+                            </div>
+                            <div class="sens-item">
+                                <div class="label">🔴 Ống ngắm hồng tâm</div>
+                                <div class="value" id="sensRedDot">--</div>
+                            </div>
+                            <div class="sens-item">
+                                <div class="label">🔭 Ống ngắm 2x</div>
+                                <div class="value" id="sens2x">--</div>
+                            </div>
+                            <div class="sens-item">
+                                <div class="label">🔭 Ống ngắm 4x</div>
+                                <div class="value" id="sens4x">--</div>
+                            </div>
+                            <div class="sens-item">
+                                <div class="label">🎯 Ống ngắm súng ngắm</div>
+                                <div class="value" id="sensScope">--</div>
+                            </div>
+                            <div class="sens-item">
+                                <div class="label">📷 Nút camera tự do</div>
+                                <div class="value green" id="sensCamera">--</div>
+                            </div>
+                            <div class="sens-item" style="grid-column: span 2;">
+                                <div class="label">🔫 Nút bắn</div>
+                                <div class="value" id="sensFire">--</div>
+                            </div>
+                        </div>
+                        <div class="ai-analyze">
+                            <i class="fas fa-brain"></i> AI đã phân tích dựa trên thông số máy của bạn
+                        </div>
+                        <button class="btn-fire" onclick="applySensitivity()">
+                            <i class="fas fa-crosshairs"></i> ÁP DỤNG ĐỘ NHẠY
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== VIP OPTIMIZE TAB ===== -->
+            <div class="tab-content" id="tab-optimize">
+                <div class="optimize-container">
+                    <div class="title"><i class="fas fa-crown" style="color:#ffd700;"></i> Tối ưu cài đặt máy <span style="font-size:12px;background:linear-gradient(135deg,#ffd700,#f59e0b);color:#000;padding:2px 12px;border-radius:30px;font-weight:700;">VIP</span></div>
+                    <p class="sub">Tính năng VIP - Tối ưu cài đặt máy chi tiết</p>
+
+                    <div class="vip-lock-banner" id="vipLockBanner">
+                        <i class="fas fa-crown"></i>
+                        <span>👑 Tính năng VIP - Nâng cấp để sử dụng</span>
+                        <i class="fas fa-lock"></i>
+                    </div>
+
+                    <div class="optimize-device-selector">
+                        <button class="active-opt-device" data-device="ios" onclick="selectOptDevice('ios')">
+                            <i class="fab fa-apple"></i> iOS
+                        </button>
+                        <button data-device="android" onclick="selectOptDevice('android')">
+                            <i class="fab fa-android"></i> Android
+                        </button>
+                    </div>
+
+                    <button class="optimize-btn" id="optimizeBtn" onclick="showOptimizeResult()">
+                        <i class="fas fa-wrench"></i> Tìm Cách Tối Ưu Cài Đặt
+                    </button>
+
+                    <div class="optimize-result" id="optimizeResult">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SYSTEM MONITOR TAB ===== -->
+            <div class="tab-content" id="tab-monitor">
+                <div class="monitor-container">
+                    <div class="title"><i class="fas fa-chart-simple"></i> System Monitor</div>
+                    <p class="sub">Thời Gian Và Thông Số Hiệu Năng</p>
+
+                    <div class="monitor-grid">
+                        <div class="monitor-item">
+                            <div class="monitor-icon"><i class="fas fa-clock"></i></div>
+                            <div class="monitor-label">Thời gian thực</div>
+                            <div class="monitor-value blue" id="monitorTime">--:--:--</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon"><i class="fas fa-gamepad"></i></div>
+                            <div class="monitor-label">FPS</div>
+                            <div class="monitor-value green" id="monitorFps">--</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon"><i class="fas fa-microchip"></i></div>
+                            <div class="monitor-label">CPU</div>
+                            <div class="monitor-value purple" id="monitorCpu">--%</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon"><i class="fas fa-display"></i></div>
+                            <div class="monitor-label">GPU</div>
+                            <div class="monitor-value red" id="monitorGpu">--%</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-icon"><i class="fas fa-memory"></i></div>
+                            <div class="monitor-label">RAM</div>
+                            <div class="monitor-value" id="monitorRam" style="color:var(--primary);">--%</div>
+                        </div>
+                    </div>
+
+                    <button class="monitor-btn" id="optimizeSystemBtn" onclick="optimizeSystem()">
+                        <i class="fas fa-bolt"></i> TỐI ƯU HỆ THỐNG
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <div class="monitor-status" id="monitorStatus">
+                        <i class="fas fa-circle" style="color:#00e676;font-size:8px;"></i> Hệ thống đang hoạt động bình thường
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM NAV - 6 MỤC -->
+        <div class="bottom-nav">
+            <button class="nav-item active-nav" data-tab="tab-home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-tab="tab-function">
+                <i class="fas fa-microchip"></i>
+                <span>Function</span>
+            </button>
+            <button class="nav-item" data-tab="tab-game">
+                <i class="fas fa-gamepad"></i>
+                <span>Game</span>
+            </button>
+            <button class="nav-item" data-tab="tab-ai">
+                <i class="fas fa-robot"></i>
+                <span>AI Sens</span>
+            </button>
+            <button class="nav-item" data-tab="tab-optimize">
+                <i class="fas fa-crown"></i>
+                <span>Optimize</span>
+            </button>
+            <button class="nav-item" data-tab="tab-monitor">
+                <i class="fas fa-chart-simple"></i>
+                <span>Monitor</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== THEME PICKER MODAL ===== -->
+    <div id="themePickerModal">
+        <div class="theme-picker-card">
+            <h3><i class="fas fa-palette"></i> Chọn màu sắc</h3>
+            <p class="sub">20 theme màu sắc cho bạn lựa chọn</p>
+            <div class="theme-grid" id="themeGrid">
+                <!-- Generated by JS -->
+            </div>
+            <button class="theme-picker-close" onclick="closeThemePicker()">
+                <i class="fas fa-times"></i> Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== LAUNCH MODAL ===== -->
+    <div id="launchModal">
+        <div class="modal-box">
+            <h3>💗 Đang tối ưu</h3>
+            <p class="sub" id="launchGameName">Free Fire</p>
+            <div class="seq-row">
+                <span class="seq-label">CPU</span>
+                <div class="seq-bar"><div class="fill" id="seqCpu"></div></div>
+                <span class="seq-pct" id="seqCpuPct">0%</span>
+            </div>
+            <div class="seq-row">
+                <span class="seq-label">RAM</span>
+                <div class="seq-bar"><div class="fill" id="seqRam"></div></div>
+                <span class="seq-pct" id="seqRamPct">0%</span>
+            </div>
+            <div class="seq-row">
+                <span class="seq-label">Mạng</span>
+                <div class="seq-bar"><div class="fill" id="seqNet"></div></div>
+                <span class="seq-pct" id="seqNetPct">0%</span>
+            </div>
+            <div style="margin-top:16px;font-size:12px;color:var(--text-muted);" id="launchStatus">Đang xử lý...</div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script src="/html/script.js"></script>
+</body>
+</html>
